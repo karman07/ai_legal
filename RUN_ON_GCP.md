@@ -3,10 +3,10 @@
 Use this guide to deploy your LegalPadhai RAG application to Google Cloud Platform. 
 
 ### 1️⃣ Project Constants
-Ensure these match your actual GCP environment:
-- **Project ID:** `pelagic-arch-472908-f8`
+Ensure these match your actual GCP environment (from your `.env`):
+- **Project ID:** `avid-atrium-481911-u5`
 - **Region:** `us-central1`
-- **DataStore ID:** `bookishguider_1762709388242`
+- **DataStore ID:** `legpad_1772528457198`
 
 ---
 
@@ -16,7 +16,7 @@ Run these commands from your project root: `/Users/karmansingh/Desktop/legalpadh
 
 #### A. Set your default project
 ```bash
-gcloud config set project pelagic-arch-472908-f8
+gcloud config set project avid-atrium-481911-u5
 ```
 
 #### B. Enable required APIs (Run once)
@@ -36,8 +36,8 @@ This single command builds your container, uploads it to the Registry, and start
 gcloud run deploy legalpadhai-rag-api \
   --source . \
   --region us-central1 \
-  --set-env-vars PROJECT_ID=pelagic-arch-472908-f8 \
-  --set-env-vars DATASTORE_ID=bookishguider_1762709388242 \
+  --set-env-vars PROJECT_ID=avid-atrium-481911-u5 \
+  --set-env-vars DATASTORE_ID=legpad_1772528457198 \
   --set-env-vars VERTEX_LOCATION=us-central1 \
   --set-env-vars DISCOVERY_LOCATION=global \
   --allow-unauthenticated
@@ -66,13 +66,11 @@ curl -X POST "YOUR_SERVICE_URL/chat" \
 
 ### 🛠 Troubleshooting
 
-1. **Authentication:** Ensure you are logged in correctly:
-   ```bash
-   gcloud auth login
-   gcloud auth application-default login
-   ```
+1. **Authentication:** The application now uses `googlservice.json` for authentication automatically. Ensure this file is present in the project root. For local testing, you don't need `gcloud auth login` once this is set up.
 2. **Logs:** View real-time logs if something fails:
    ```bash
    gcloud run logs read --service legalpadhai-rag-api --region us-central1
    ```
-3. **IAM Permissions:** Ensure your Cloud Run service account has `Search Editor` and `Vertex AI User` roles.
+3. **IAM Permissions:** Ensure the service account in `googlservice.json` (`fastapi-discovery-sa@avid-atrium-481911-u5.iam.gserviceaccount.com`) has the following roles:
+   - `Vertex AI User`
+   - `Discovery Engine Viewer` (or `Editor`)

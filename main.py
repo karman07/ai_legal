@@ -10,6 +10,9 @@ from dotenv import load_dotenv
 # Load environment variables from .env file for local development
 load_dotenv()
 
+# Use the service account JSON for authentication
+os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(os.getcwd(), "googlservice.json")
+
 app = FastAPI(title="LegalPadhai RAG API")
 
 app.add_middleware(
